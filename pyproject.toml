@@ -1,0 +1,16 @@
+[project]
+name = "outer-root"
+version = "0.0.0"
+description = "Outer, standalone uv project. NOT a uv workspace (no [tool.uv.workspace])."
+requires-python = ">=3.11"
+# Intentionally NO dependencies. In particular, `cowsay` is NOT installed here,
+# so if Zed selects this project's .venv for files under packages/inner/, Pyright
+# will report `cowsay` as an unresolved import.
+dependencies = []
+
+[tool.uv]
+package = false
+
+# NOTE: There is deliberately NO [tool.uv.workspace] table here.
+# `packages/inner` is an INDEPENDENT uv project, not a member of this one.
+# `uv` itself resolves `packages/inner` to its own environment; Zed does not.

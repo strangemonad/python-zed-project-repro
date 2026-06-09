@@ -1,0 +1,12 @@
+[project]
+name = "inner-pkg"
+version = "0.0.0"
+description = "Inner, independent uv project with its own pyproject.toml + uv.lock + .venv."
+requires-python = ">=3.11"
+# `cowsay` is installed ONLY in this project's environment. It is a tiny, pure-Python
+# package with no transitive dependencies, used here as a marker: imports from it
+# resolve correctly ONLY when this project's own .venv is selected.
+dependencies = ["cowsay>=6.0"]
+
+[tool.uv]
+package = false
